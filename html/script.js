@@ -853,3 +853,15 @@ var Preview = {
 };
 
 if (isPreview) Preview.start();
+
+// Accent colour: in game, ask the resource for Config.UI.Accent from vanta-core
+if (typeof window.GetParentResourceName === 'function') {
+    fetch('https://' + GetParentResourceName() + '/vantaAccent', { method: 'POST', body: '{}' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+            if (d && typeof d.accent === 'string' && /^#[0-9a-f]{3,8}$/i.test(d.accent)) {
+                document.documentElement.style.setProperty('--v-accent', d.accent);
+            }
+        })
+        .catch(function () { /* keep the default accent */ });
+}

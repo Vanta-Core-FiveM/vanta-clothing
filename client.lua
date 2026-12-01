@@ -1872,3 +1872,8 @@ function loadStores()
         end)
     end
 end
+
+-- The page asks for the accent colour (Config.UI.Accent in vanta-core) once it has loaded
+RegisterNUICallback('vantaAccent', function(_, cb)
+    cb({ accent = exports['vanta-core']:GetUIAccent() })
+end)
