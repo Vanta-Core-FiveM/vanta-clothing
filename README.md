@@ -14,7 +14,7 @@ Character creator, clothing and barber shops, plastic surgeons, and saved outfit
 
 - [vanta-core](https://github.com/Vanta-Core-FiveM/vanta-core)
 - [oxmysql](https://github.com/overextended/oxmysql)
-- [vanta-target](https://github.com/Vanta-Core-FiveM/vanta-target) when `UseTarget` is on (otherwise stores use walk-in areas)
+- [vanta-target](https://github.com/Vanta-Core-FiveM/vanta-target) for the stores (without it, or with `setr UseTarget false`, stores use walk-in areas with [E])
 
 PolyZone is not needed.
 

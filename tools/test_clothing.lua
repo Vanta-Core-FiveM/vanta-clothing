@@ -26,6 +26,7 @@ local function signed(h) return h >= 0x80000000 and h - 0x100000000 or h end
 function vector3(x, y, z) return { x = x, y = y, z = z } end
 function vector4(x, y, z, w) return { x = x, y = y, z = z, w = w } end
 function GetConvar(_, default) return default end
+function GetResourceState(name) return name == 'vanta-target' and 'started' or 'missing' end
 function GetCurrentResourceName() return 'vanta-clothing' end
 local threads = {}
 function CreateThread(fn) threads[#threads + 1] = coroutine.create(fn) end

@@ -506,9 +506,9 @@ Config.ManPlayerModels = {
 Config.LoadedManModels = {}
 Config.LoadedWomanModels = {}
 
--- Set to true or false or GetConvar('UseTarget', 'false') == 'true' to use global option or script specific
+-- vanta-target at stores (on by default; `setr UseTarget false` in server.cfg for [E] prompts, or set true/false here)
 -- These have to be a string thanks to how Convars are returned.
-Config.UseTarget = GetConvar('UseTarget', 'false') == 'true'
+Config.UseTarget = GetConvar('UseTarget', 'true') ~= 'false' and GetResourceState('vanta-target') ~= 'missing'
 
 Config.MaxOutfits = 30      -- outfits each character can save
 Config.MaxSkinBytes = 32768 -- largest saved skin or outfit the server accepts (the menu's saves are a few KB)

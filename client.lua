@@ -1642,6 +1642,7 @@ end)
 function loadStores()
     if Config.UseTarget then
         CreateThread(function()
+            if Config.UseTarget then while GetResourceState('vanta-target') ~= 'started' do Wait(100) end end -- target points need it running
             for k, v in pairs(Config.Stores) do
                 local opts = {}
                 if v.shopType == 'barber' then
