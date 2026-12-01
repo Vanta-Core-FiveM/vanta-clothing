@@ -1,5 +1,5 @@
 -- Variables
-local QBCore = exports['qb-core']:GetCoreObject({ 'Functions', 'Shared' })
+local Core = exports['vanta-core']:GetCoreObject({ 'Functions', 'Shared' })
 local creatingCharacter = false
 local cam = -1
 local headingToCam = GetEntityHeading(PlayerPedId())
@@ -10,6 +10,19 @@ local previousSkinData = {}
 local zoneName = nil
 local inZone = false
 local removeWear = false
+
+--- Loads a model; gives up if it doesn't exist or hasn't loaded after 10 s. Returns true when loaded.
+function LoadModelWithTimeout(model)
+    if not model or not IsModelInCdimage(model) then return false end
+    RequestModel(model)
+    local deadline = GetGameTimer() + 10000
+    while not HasModelLoaded(model) do
+        if GetGameTimer() > deadline then return false end
+        Wait(0)
+    end
+    return true
+end
+
 local skinData = {
     ['face'] = { item = 0, texture = 0, defaultItem = 0, defaultTexture = 0 },
     ['face2'] = { item = 0, texture = 0, defaultItem = 0, defaultTexture = 0 },
@@ -411,7 +424,7 @@ end
 local function openMenu(allowedMenus)
     previousSkinData = json.encode(skinData)
     creatingCharacter = true
-    PlayerData = QBCore.Functions.GetPlayerData()
+    PlayerData = Core.Functions.GetPlayerData()
     local trackerMeta = PlayerData.metadata['tracker']
     local translations = {}
     for k in pairs(Lang.fallback and Lang.fallback.phrases or Lang.phrases) do
@@ -935,7 +948,7 @@ end
 local function SaveSkin()
     local model = GetEntityModel(PlayerPedId())
     local clothing = json.encode(skinData)
-    TriggerServerEvent('qb-clothing:saveSkin', model, clothing)
+    TriggerServerEvent('vanta-clothing:saveSkin', model, clothing)
 end
 local function loadAnimDict(dict)
     while (not HasAnimDictLoaded(dict)) do
@@ -946,7 +959,7 @@ end
 local function reloadSkin(health)
     local model
 
-    local gender = QBCore.Functions.GetPlayerData().charinfo.gender
+    local gender = Core.Functions.GetPlayerData().charinfo.gender
     local maxhealth = GetEntityMaxHealth(PlayerPedId())
 
     if gender == 1 then                        -- Gender is ONE for FEMALE
@@ -955,14 +968,13 @@ local function reloadSkin(health)
         model = GetHashKey('mp_m_freemode_01') -- Male Model
     end
 
-    RequestModel(model)
-
+    -- wait for the model before switching to it (it used to switch straight away, which can fail)
+    if not LoadModelWithTimeout(model) then return end
     SetPlayerModel(PlayerId(), model)
     SetModelAsNoLongerNeeded(model)
     Citizen.Wait(1000)                               -- Safety Delay
 
-    TriggerServerEvent('qb-clothes:loadPlayerSkin')  -- LOADING PLAYER'S CLOTHES
-    TriggerServerEvent('qb-clothing:loadPlayerSkin') -- LOADING PLAYER'S CLOTHES - Event 2
+    TriggerServerEvent('vanta-clothing:loadPlayerSkin') -- once: it used to be sent twice, loading every skin twice
 
     SetPedMaxHealth(PlayerId(), maxhealth)
     Citizen.Wait(1000) -- Safety Delay
@@ -976,8 +988,8 @@ exports('IsCreatingCharacter', function()
 end)
 local function getOutfits(gradeLevel, data)
     local gender = 'male'
-    if QBCore.Functions.GetPlayerData().charinfo.gender == 1 then gender = 'female' end
-    QBCore.Functions.TriggerCallback('qb-clothing:server:getOutfits', function(result)
+    if Core.Functions.GetPlayerData().charinfo.gender == 1 then gender = 'female' end
+    Core.Functions.TriggerCallback('vanta-clothing:server:getOutfits', function(result)
         openMenu({
             { menu = 'roomOutfits', label = Lang:t('outfits.roomOutfits'), selected = true,  outfits = data[gender][gradeLevel] },
             { menu = 'myOutfits',   label = Lang:t('outfits.myOutfits'),   selected = false, outfits = result },
@@ -991,14 +1003,14 @@ exports('getOutfits', getOutfits)
 
 RegisterNetEvent('onResourceStart', function(resourceName)
     if (GetCurrentResourceName() ~= resourceName) then return end
-    PlayerData = QBCore.Functions.GetPlayerData()
+    PlayerData = Core.Functions.GetPlayerData()
 end)
 
-RegisterNetEvent('QBCore:Client:UpdateObject', function()
-    QBCore = exports['qb-core']:GetCoreObject({ 'Functions', 'Shared' })
+RegisterNetEvent('Vanta:Client:UpdateObject', function()
+    Core = exports['vanta-core']:GetCoreObject({ 'Functions', 'Shared' })
 end)
 
-RegisterNetEvent('qb-clothing:client:openMenu', function()
+RegisterClothingEvent('vanta-clothing:client:openMenu', function()
     customCamLocation = nil
     openMenu({
         { menu = 'character',   label = Lang:t('menu.features'),    selected = true },
@@ -1007,14 +1019,14 @@ RegisterNetEvent('qb-clothing:client:openMenu', function()
         { menu = 'accessoires', label = Lang:t('menu.accessoires'), selected = false }
     })
 end)
-RegisterNetEvent('qb-clothing:client:reloadOutfits', function(myOutfits)
+RegisterClothingEvent('vanta-clothing:client:reloadOutfits', function(myOutfits)
     SendNUIMessage({
         action = 'reloadMyOutfits',
         outfits = myOutfits
     })
 end)
-RegisterNetEvent('qb-clothes:client:CreateFirstCharacter', function()
-    QBCore.Functions.GetPlayerData(function(pData)
+RegisterClothingEvent('vanta-clothing:client:CreateFirstCharacter', function()
+    Core.Functions.GetPlayerData(function(pData)
         local skin = 'mp_m_freemode_01'
         openMenu({
             { menu = 'character',   label = Lang:t('menu.features'),    selected = true },
@@ -1034,22 +1046,21 @@ RegisterNetEvent('qb-clothes:client:CreateFirstCharacter', function()
     end)
 end)
 
-RegisterNetEvent('qb-clothes:loadSkin', function(_, model, data)
-    model = model ~= nil and tonumber(model) or false
+RegisterClothingEvent('vanta-clothing:loadSkin', function(_, model, data)
+    model = tonumber(model)
+    -- A character with no saved skin gets no model here; that used to wait forever for model `false`
+    if not model then return end
     Citizen.CreateThread(function()
-        RequestModel(model)
-        while not HasModelLoaded(model) do
-            RequestModel(model)
-            Citizen.Wait(0)
-        end
+        if not LoadModelWithTimeout(model) then return end
         SetPlayerModel(PlayerId(), model)
+        SetModelAsNoLongerNeeded(model)
         SetPedComponentVariation(PlayerPedId(), 0, 0, 0, 2)
         data = json.decode(data)
-        TriggerEvent('qb-clothing:client:loadPlayerClothing', data, PlayerPedId())
+        TriggerEvent('vanta-clothing:client:loadPlayerClothing', data, PlayerPedId())
     end)
 end)
 
-RegisterNetEvent('qb-clothing:client:loadPlayerClothing', function(data, ped)
+RegisterClothingEvent('vanta-clothing:client:loadPlayerClothing', function(data, ped)
     if ped == nil then ped = PlayerPedId() end
 
     for i = 0, 11 do
@@ -1203,7 +1214,7 @@ RegisterNetEvent('qb-clothing:client:loadPlayerClothing', function(data, ped)
     SetPedFaceFeature(ped, 19, (data['neck_thikness'].item / 10))
     skinData = data
 end)
-RegisterNetEvent('qb-clothing:client:loadOutfit', function(oData)
+RegisterClothingEvent('vanta-clothing:client:loadOutfit', function(oData)
     local ped = PlayerPedId()
 
     local data = oData.outfitData
@@ -1266,13 +1277,13 @@ RegisterNetEvent('qb-clothing:client:loadOutfit', function(oData)
 
     -- Accessory
     if data['accessory'] ~= nil then
-        if QBCore.Functions.GetPlayerData().metadata['tracker'] then
+        if Core.Functions.GetPlayerData().metadata['tracker'] then
             SetPedComponentVariation(ped, 7, 13, 0, 0)
         else
             SetPedComponentVariation(ped, 7, data['accessory'].item, data['accessory'].texture, 0)
         end
     else
-        if QBCore.Functions.GetPlayerData().metadata['tracker'] then
+        if Core.Functions.GetPlayerData().metadata['tracker'] then
             SetPedComponentVariation(ped, 7, 13, 0, 0)
         else
             SetPedComponentVariation(ped, 7, -1, 0, 2)
@@ -1317,11 +1328,11 @@ RegisterNetEvent('qb-clothing:client:loadOutfit', function(oData)
     end
 
     if oData.outfitName ~= nil then
-        QBCore.Functions.Notify('You have chosen ' .. oData.outfitName .. '! Press Confirm to confirm outfit.')
+        Core.Functions.Notify('You have chosen ' .. oData.outfitName .. '! Press Confirm to confirm outfit.')
     end
 end)
-RegisterNetEvent('qb-clothing:client:adjustfacewear', function(type)
-    if QBCore.Functions.GetPlayerData().metadata['ishandcuffed'] then return end
+RegisterClothingEvent('vanta-clothing:client:adjustfacewear', function(type)
+    if Core.Functions.GetPlayerData().metadata['ishandcuffed'] then return end
     removeWear = not removeWear
     local AnimSet = 'mp_masks@on_foot'
     local AnimationOn = 'put_on_mask'
@@ -1434,13 +1445,13 @@ RegisterNetEvent('qb-clothing:client:adjustfacewear', function(type)
     end
     ClearPedTasks(PlayerPedId())
 end)
-RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
-    TriggerServerEvent('qb-clothes:loadPlayerSkin')
-    PlayerData = QBCore.Functions.GetPlayerData()
+RegisterNetEvent('Vanta:Client:OnPlayerLoaded', function()
+    TriggerServerEvent('vanta-clothing:loadPlayerSkin')
+    PlayerData = Core.Functions.GetPlayerData()
     loadStores()
-    --    QBCore.Shared.Jobs = exports['qb-jobs']:AddJobs()
+
 end)
-RegisterNetEvent('QBCore:Client:OnPlayerUpdated', function(key, val)
+RegisterNetEvent('Vanta:Client:OnPlayerUpdated', function(key, val)
     if key == 'job' then
         local JobInfo = val
         PlayerData.job = JobInfo
@@ -1452,8 +1463,8 @@ RegisterNetEvent('QBCore:Client:OnPlayerUpdated', function(key, val)
         PlayerData.gang = val.gang
     end
 end)
-RegisterNetEvent('qb-clothing:client:openOutfitMenu', function()
-    QBCore.Functions.TriggerCallback('qb-clothing:server:getOutfits', function(result)
+RegisterClothingEvent('vanta-clothing:client:openOutfitMenu', function()
+    Core.Functions.TriggerCallback('vanta-clothing:server:getOutfits', function(result)
         openMenu({
             { menu = 'myOutfits', label = Lang:t('outfits.myOutfits'), selected = true, outfits = result },
         })
@@ -1462,7 +1473,7 @@ end)
 
 -- Callbacks
 RegisterNUICallback('selectOutfit', function(data, cb)
-    TriggerEvent('qb-clothing:client:loadOutfit', data)
+    TriggerEvent('vanta-clothing:client:loadOutfit', data)
     cb('ok')
 end)
 RegisterNUICallback('rotateRight', function(_, cb)
@@ -1490,13 +1501,13 @@ RegisterNUICallback('rotateLeft', function(_, cb)
     cb('ok')
 end)
 RegisterNUICallback('TrackerError', function(_, cb)
-    QBCore.Functions.Notify(Lang:t('notify.error_bracelet'), 'error')
+    Core.Functions.Notify(Lang:t('notify.error_bracelet'), 'error')
     cb('ok')
 end)
 RegisterNUICallback('saveOutfit', function(data, cb)
     local ped = PlayerPedId()
     local model = GetEntityModel(ped)
-    TriggerServerEvent('qb-clothes:saveOutfit', data.outfitName, model, skinData)
+    TriggerServerEvent('vanta-clothing:saveOutfit', data.outfitName, model, skinData)
     cb('ok')
 end)
 RegisterNUICallback('rotateCam', function(data, cb)
@@ -1551,7 +1562,7 @@ RegisterNUICallback('close', function(_, cb)
     creatingCharacter = false
     disableCam()
     FreezeEntityPosition(PlayerPedId(), false)
-    TriggerEvent('qb-clothing:client:onMenuClose')
+    TriggerEvent('vanta-clothing:client:onMenuClose')
     cb('ok')
 end)
 RegisterNUICallback('getCatergoryItems', function(data, cb)
@@ -1566,12 +1577,12 @@ RegisterNUICallback('updateSkinOnInput', function(data, cb)
     cb('ok')
 end)
 RegisterNUICallback('removeOutfit', function(data, cb)
-    TriggerServerEvent('qb-clothing:server:removeOutfit', data.outfitName, data.outfitId)
-    QBCore.Functions.Notify(Lang:t('notify.info_deleteOutfit', { outfit = data.outfitName }))
+    TriggerServerEvent('vanta-clothing:server:removeOutfit', data.outfitName, data.outfitId)
+    Core.Functions.Notify(Lang:t('notify.info_deleteOutfit', { outfit = data.outfitName }))
     cb('ok')
 end)
 RegisterNUICallback('setCurrentPed', function(data, cb)
-    local playerData = QBCore.Functions.GetPlayerData()
+    local playerData = Core.Functions.GetPlayerData()
     if playerData.charinfo.gender == 0 then
         cb(Config.ManPlayerModels[data.ped])
         ChangeToSkinNoUpdate(Config.ManPlayerModels[data.ped])
@@ -1669,7 +1680,7 @@ function loadStores()
                     }
                 end
 
-                exports['qb-target']:AddBoxZone(v.shopType .. k, v.coords, v.length, v.width, {
+                exports['vanta-target']:AddBoxZone(v.shopType .. k, v.coords, v.length, v.width, {
                     name = v.shopType .. k,
                     debugPoly = false,
                     minZ = v.coords.z - 1,
@@ -1694,7 +1705,7 @@ function loadStores()
                         local gradeLevel = PlayerData.gang.grade.level
                         getOutfits(gradeLevel, Config.Outfits[v.requiredJob])
                     end
-                elseif not QBCore.Shared.QBJobsStatus then
+                elseif not Core.Shared.QBJobsStatus then
                     action = function()
                         customCamLocation = v.cameraLocation
                         local gradeLevel = PlayerData.job.grade.level
@@ -1704,7 +1715,7 @@ function loadStores()
                     break
                 end            --this break is important if QBJobsStatus is true then the reste of the code in this loop does not need to run.
 
-                exports['qb-target']:AddBoxZone('clothing_' .. v.requiredJob .. k, v.coords, v.length, v.width, {
+                exports['vanta-target']:AddBoxZone('clothing_' .. v.requiredJob .. k, v.coords, v.length, v.width, {
                     name = 'clothing_' .. v.requiredJob .. k,
                     debugPoly = false,
                     minZ = v.coords.z - 2,
@@ -1723,7 +1734,7 @@ function loadStores()
                 })
             end
             for k, v in pairs(Config.OutfitChangers) do
-                exports['qb-target']:AddBoxZone('OutfitChangers_' .. k, v.coords, v.length, v.width, {
+                exports['vanta-target']:AddBoxZone('OutfitChangers_' .. k, v.coords, v.length, v.width, {
                     name = 'OutfitChangers_' .. k,
                     debugPoly = false,
                     minZ = v.coords.z - 1,
@@ -1732,7 +1743,7 @@ function loadStores()
                     options = {
                         {
                             type = 'client',
-                            event = 'qb-clothing:client:openOutfitMenu',
+                            event = 'vanta-clothing:client:openOutfitMenu',
                             icon = 'fas fa-sign-in-alt',
                             label = Lang:t('store.outfitchanger')
                         }
@@ -1781,33 +1792,33 @@ function loadStores()
                     zoneName = zone.name
                     inZone = true
                     if zoneName == 'surgeon' then
-                        exports['qb-core']:DrawText('[E] - ' .. Lang:t('store.surgeon'), 'left')
+                        exports['vanta-core']:DrawText('[E] - ' .. Lang:t('store.surgeon'), 'left')
                     elseif zoneName == 'clothing' then
-                        exports['qb-core']:DrawText('[E] - ' .. Lang:t('store.clothing'), 'left')
+                        exports['vanta-core']:DrawText('[E] - ' .. Lang:t('store.clothing'), 'left')
                     elseif zoneName == 'barber' then
-                        exports['qb-core']:DrawText('[E] - ' .. Lang:t('store.barber'), 'left')
+                        exports['vanta-core']:DrawText('[E] - ' .. Lang:t('store.barber'), 'left')
                     elseif zoneName == 'outfit' then
-                        exports['qb-core']:DrawText('[E] - ' .. Lang:t('store.outfitchanger'), 'left')
+                        exports['vanta-core']:DrawText('[E] - ' .. Lang:t('store.outfitchanger'), 'left')
                     end
                 else
                     inZone = false
-                    exports['qb-core']:HideText()
+                    exports['vanta-core']:HideText()
                 end
             end)
-            if PlayerData.gang and PlayerData.gang.name or (not QBCore.Shared.QBJobsStatus and PlayerData.job.name) then
+            if PlayerData.gang and PlayerData.gang.name or (not Core.Shared.QBJobsStatus and PlayerData.job.name) then
                 local clothingRoomsCombo = ComboZone:Create(roomZones, { name = 'clothingRoomsCombo', debugPoly = false })
                 clothingRoomsCombo:onPlayerInOut(function(isPointInside, _, zone)
                     if isPointInside then
-                        local zoneID = tonumber(QBCore.Shared.SplitStr(zone.name, '_')[2])
-                        local job = Config.ClothingRooms[zoneID].isGang and PlayerData.gang.name or (not QBCore.Shared.QBJobsStatus and PlayerData.job.name)
+                        local zoneID = tonumber(Core.Shared.SplitStr(zone.name, '_')[2])
+                        local job = Config.ClothingRooms[zoneID].isGang and PlayerData.gang.name or (not Core.Shared.QBJobsStatus and PlayerData.job.name)
                         if (job == Config.ClothingRooms[zoneID].requiredJob) then
                             zoneName = zoneID
                             inZone = true
-                            exports['qb-core']:DrawText('[E] - ' .. Lang:t('store.clothing'), 'left')
+                            exports['vanta-core']:DrawText('[E] - ' .. Lang:t('store.clothing'), 'left')
                         end
                     else
                         inZone = false
-                        exports['qb-core']:HideText()
+                        exports['vanta-core']:HideText()
                     end
                 end)
             end
@@ -1844,14 +1855,14 @@ function loadStores()
                     elseif zoneName == 'outfit' then
                         if IsControlJustReleased(0, 38) then
                             customCamLocation = nil
-                            TriggerEvent('qb-clothing:client:openOutfitMenu')
+                            TriggerEvent('vanta-clothing:client:openOutfitMenu')
                         end
-                    elseif not QBCore.Shared.QBJobsStatus then
+                    elseif not Core.Shared.QBJobsStatus then
                         if IsControlJustReleased(0, 38) then
                             local clothingRoom = Config.ClothingRooms[zoneName]
                             customCamLocation = clothingRoom.cameraLocation
 
-                            local gradeLevel = clothingRoom.isGang and PlayerData.gang.grade.level or (not QBCore.Shared.QBJobsStatus and PlayerData.job.grade.level)
+                            local gradeLevel = clothingRoom.isGang and PlayerData.gang.grade.level or (not Core.Shared.QBJobsStatus and PlayerData.job.grade.level)
                             getOutfits(gradeLevel, Config.Outfits[clothingRoom.requiredJob])
                         end
                     end

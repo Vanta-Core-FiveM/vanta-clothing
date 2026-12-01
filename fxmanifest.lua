@@ -1,16 +1,22 @@
 fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
-author 'Kakarot'
-description 'A menu providing players the ability to change their clothing and accessories'
-version '1.2.0'
+name 'vanta-clothing'
+author 'Vanta Core'
+description 'Character creator, clothing and barber shops, and outfits for Vanta Core. Forked from qb-clothing.'
+version '1.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-clothing'
+
+-- Lets resources that use exports['qb-clothing'] or depend on qb-clothing run with this one instead.
+provide 'qb-clothing'
 
 ui_page 'html/index.html'
 
 shared_scripts {
-    '@qb-core/shared/locale.lua',
+    '@vanta-core/shared/locale.lua',
     'locales/en.lua',
     'locales/*.lua',
+    'shared/vanta.lua',
     'config.lua'
 }
 
@@ -20,9 +26,7 @@ server_scripts {
 }
 
 client_scripts {
-    '@PolyZone/client.lua',
-    '@PolyZone/BoxZone.lua',
-    '@PolyZone/ComboZone.lua',
+    'zones.lua',
     'client.lua'
 }
 
@@ -32,3 +36,5 @@ files {
     'html/reset.css',
     'html/script.js'
 }
+
+dependency 'vanta-core'

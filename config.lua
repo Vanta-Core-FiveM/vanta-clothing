@@ -510,7 +510,10 @@ Config.LoadedWomanModels = {}
 -- These have to be a string thanks to how Convars are returned.
 Config.UseTarget = GetConvar('UseTarget', 'false') == 'true'
 
--- width, length, minZ and maxZ are for the size and height of the PolyZone
+Config.MaxOutfits = 30      -- outfits each character can save
+Config.MaxSkinBytes = 32768 -- largest saved skin or outfit the server accepts (the menu's saves are a few KB)
+
+-- width and length are the size of the zone; it reaches 2 m above and below coords
 Config.Stores = {
     [1] = { shopType = 'clothing', coords = vector3(1693.32, 4823.48, 41.06), width = 2, length = 2 },
     [2] = { shopType = 'clothing', coords = vector3(-712.215881, -155.352982, 37.4151268), width = 2, length = 2 },

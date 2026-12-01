@@ -97,7 +97,8 @@ local Translations = {
 
     notify = {
         error_bracelet = "You can't remove your ankle bracelet ...",
-        info_deleteOutfit = "You have deleted your %{outfit} outfit!"
+        info_deleteOutfit = "You have deleted your %{outfit} outfit!",
+        error_tooManyOutfits = "You can save at most %{max} outfits. Delete one first."
     }
 }
 
