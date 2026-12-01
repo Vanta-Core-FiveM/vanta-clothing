@@ -4,911 +4,917 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css">
+    <title>Vanta Clothing</title>
     <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./vanta.css">
     <link rel="stylesheet" href="./style.css">
-    <title>QB Clothing</title>
 </head>
 
 <body>
-    <div class="container">
-        <div class="change-camera-buttons"></div>
-        <div class="clothing-menu-container">
-            <div class="clothing-menu-header"></div>
-            <div class="clothing-menu-header-cameras">
-                <div class="clothing-menu-header-camera-btn" data-value="0"><i class="fas fa-child"></i></i>
-                </div>
-                <div class="clothing-menu-header-camera-btn" data-value="1"><i class="fas fa-user-alt"></i></i>
-                </div>
-                <div class="clothing-menu-header-camera-btn" data-value="2"><i class="fas fa-tshirt"></i></div>
-                <div class="clothing-menu-header-camera-btn" data-value="3"><i class="fa fa-socks"></i></div>
-            </div>
-            <div class="clothing-menu-character-container">
-                <div class="clothing-menu-option" data-type="model" id="player_model">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="player_model">Player Model</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header">
-                            <p data-tkey="model">Model:</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" id="model-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="1">
-                        <div class="clothing-menu-option-item-right" id="model-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" id="current-model">
-                            <p>mp_m_freemode_01</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="face" id="face">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="mother">Mother</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="skin_color">Skin color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="face2" id="face2">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="father">Father</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="skin_color">Skin Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="facemix" id="facemix">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="parent_mixer">Parent Mixer</p>
-                    </div>
+    <!-- Laid out for 1920x1080; script.js zooms .cm-root to the real screen height. -->
+    <div class="container cm-root v-root">
+        <!-- Hold to orbit the camera around the character (same as holding A / D). -->
+        <div class="change-camera-buttons cm-rotate v-panel">
+            <button type="button" class="cm-rotate-btn" data-rotate="left"><span class="cm-ico" data-icon="rotateCcw"></span><span class="v-kbd">A</span></button>
+            <span class="cm-rotate__sep"></span>
+            <button type="button" class="cm-rotate-btn" data-rotate="right"><span class="v-kbd">D</span><span class="cm-ico" data-icon="rotateCw"></span></button>
+        </div>
 
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header">
-                            <p data-tkey="shape_mix">Shape Mix</p>
-                        </div>
-                        <input data-type="shapeMix" class="clothing-menu-option-item-slider slider item-number" type="range" min="0" step="0.01" max="0.99" value="0.5" id="shapeMix">
-                        <div class="facemix-labels">
-                            <span class="facemix-label-left" data-tkey="mother">Mother</span>
-                            <span class="facemix-label-right" data-tkey="father">Father</span>
-                        </div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header">
-                            <p data-tkey="skin_mix">Skin Mix</p>
-                        </div>
-                        <input data-type="skinMix" class="clothing-menu-option-item-slider slider item-number" type="range" min="0" step="0.01" max="0.99" value="0.5" id="skinMix">
-                        <div class="facemix-labels">
-                            <span class="facemix-label-left" data-tkey="mother">Mother</span>
-                            <span class="facemix-label-right" data-tkey="father">Father</span>
-                        </div>
-                    </div>
+        <div class="clothing-menu-container cm-panel v-panel">
+            <div class="cm-head">
+                <div class="cm-head__text">
+                    <div class="v-eyebrow">Vanta</div>
+                    <div class="v-title cm-title"></div>
                 </div>
-                <div class="clothing-menu-option" data-type="nose_0">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="nose_width">Nose Width</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="width">Width</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="nose_1">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="nose_peak_height">Nose Peak Height</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="height">Height</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="nose_2">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="nose_peak_length">Nose Peak Length</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="length">Length</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="nose_3">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="nose_bone_height">Nose Bone Height</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="height">Height</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="nose_4">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="nose_peak_lowering">Nose Peak Lowering</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="lowering">Lowering</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="nose_5">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="nose_bone_twist">Nose Bone Twist</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="twist">Twist</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="eyebrown_high">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="eybrow_height">Eyebrow Height</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="height">Height</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="eyebrown_forward">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="eyebrow_depth">Eyebrow Depth</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="depth">Depth</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="cheek_1">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="cheeks_height">Cheeks Height</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="height">Height</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="cheek_2">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="cheeks_width">Cheeks Width</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="width">Width</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="cheek_3">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="cheeks_depth">Cheeks Depth</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="depth">Depth</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="eye_opening">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="eyes_opening">Eyes Opening</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="opening">Opening</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="lips_thickness">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="lips_thickness">Lips Thickness</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="thickness">Thickness</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="jaw_bone_width">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="jaw_bone_width">Jaw Bone Width</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="width">Width</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="jaw_bone_back_lenght">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="jaw_bone_length">Jaw Bone Length</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="length">Length</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="chimp_bone_lowering">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="chin_height">Chin Bone Height</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="height">Height</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="chimp_bone_lenght">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="chin_bone Length">Chin Bone Length</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="length">Length</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="chimp_bone_width">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="chin_bone_width">Chin Bone Width</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="width">Width</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="chimp_hole">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="butt_chin">Butt Chin</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="size">Size</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="neck_thikness">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="neck_thickness">Neck Thickness</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="thickness">Thickness</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
+                <div class="clothing-menu-header-cameras v-segmented cm-cams">
+                    <button type="button" class="clothing-menu-header-camera-btn" data-value="0"><span class="cm-ico" data-icon="body"></span></button>
+                    <button type="button" class="clothing-menu-header-camera-btn" data-value="1"><span class="cm-ico" data-icon="face"></span></button>
+                    <button type="button" class="clothing-menu-header-camera-btn" data-value="2"><span class="cm-ico" data-icon="shirt"></span></button>
+                    <button type="button" class="clothing-menu-header-camera-btn" data-value="3"><span class="cm-ico" data-icon="legs"></span></button>
                 </div>
             </div>
 
-            <div class="clothing-menu-hair-container">
-                <div class="clothing-menu-option" data-type="eye_color">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="eye_color">Eye Color</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="color">Color</p>
+            <div class="cm-body">
+                <nav class="clothing-menu-header cm-rail"></nav>
+
+                <div class="cm-scroll">
+
+                <div class="clothing-menu-character-container cm-section">
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="model" id="player_model">
+                        <div class="cm-option__name">
+                            <span data-tkey="player_model">Player Model</span>
+                            <span class="cm-model" id="current-model">mp_m_freemode_01</span>
                         </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap"><span data-tkey="model">Model</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" id="model-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="1">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" id="model-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="face" id="face">
+                        <div class="cm-option__name"><span data-tkey="mother">Mother</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="skin_color">Skin color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="face2" id="face2">
+                        <div class="cm-option__name"><span data-tkey="father">Father</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="skin_color">Skin Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option" data-type="facemix" id="facemix">
+                        <div class="cm-option__name"><span data-tkey="parent_mixer">Parent Mixer</span></div>
+                        <div class="cm-sliders">
+                            <div class="cm-slider">
+                                <div class="cm-stepper__cap"><span data-tkey="shape_mix">Shape Mix</span></div>
+                                <input data-type="shapeMix" class="clothing-menu-option-item-slider slider item-number" type="range" min="0" step="0.01" max="0.99" value="0.5" id="shapeMix">
+                                <div class="facemix-labels">
+                                    <span class="facemix-label-left" data-tkey="mother">Mother</span>
+                                    <span class="facemix-label-right" data-tkey="father">Father</span>
+                                </div>
+                            </div>
+                            <div class="cm-slider">
+                                <div class="cm-stepper__cap"><span data-tkey="skin_mix">Skin Mix</span></div>
+                                <input data-type="skinMix" class="clothing-menu-option-item-slider slider item-number" type="range" min="0" step="0.01" max="0.99" value="0.5" id="skinMix">
+                                <div class="facemix-labels">
+                                    <span class="facemix-label-left" data-tkey="mother">Mother</span>
+                                    <span class="facemix-label-right" data-tkey="father">Father</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="nose_0">
+                        <div class="cm-option__name"><span data-tkey="nose_width">Nose Width</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="width">Width</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="nose_1">
+                        <div class="cm-option__name"><span data-tkey="nose_peak_height">Nose Peak Height</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="height">Height</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="nose_2">
+                        <div class="cm-option__name"><span data-tkey="nose_peak_length">Nose Peak Length</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="length">Length</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="nose_3">
+                        <div class="cm-option__name"><span data-tkey="nose_bone_height">Nose Bone Height</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="height">Height</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="nose_4">
+                        <div class="cm-option__name"><span data-tkey="nose_peak_lowering">Nose Peak Lowering</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="lowering">Lowering</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="nose_5">
+                        <div class="cm-option__name"><span data-tkey="nose_bone_twist">Nose Bone Twist</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="twist">Twist</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="eyebrown_high">
+                        <div class="cm-option__name"><span data-tkey="eybrow_height">Eyebrow Height</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="height">Height</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="eyebrown_forward">
+                        <div class="cm-option__name"><span data-tkey="eyebrow_depth">Eyebrow Depth</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="depth">Depth</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="cheek_1">
+                        <div class="cm-option__name"><span data-tkey="cheeks_height">Cheeks Height</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="height">Height</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="cheek_2">
+                        <div class="cm-option__name"><span data-tkey="cheeks_width">Cheeks Width</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="width">Width</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="cheek_3">
+                        <div class="cm-option__name"><span data-tkey="cheeks_depth">Cheeks Depth</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="depth">Depth</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="eye_opening">
+                        <div class="cm-option__name"><span data-tkey="eyes_opening">Eyes Opening</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="opening">Opening</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="lips_thickness">
+                        <div class="cm-option__name"><span data-tkey="lips_thickness">Lips Thickness</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="thickness">Thickness</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="jaw_bone_width">
+                        <div class="cm-option__name"><span data-tkey="jaw_bone_width">Jaw Bone Width</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="width">Width</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="jaw_bone_back_lenght">
+                        <div class="cm-option__name"><span data-tkey="jaw_bone_length">Jaw Bone Length</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="length">Length</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="chimp_bone_lowering">
+                        <div class="cm-option__name"><span data-tkey="chin_height">Chin Bone Height</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="height">Height</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="chimp_bone_lenght">
+                        <div class="cm-option__name"><span data-tkey="chin_bone Length">Chin Bone Length</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="length">Length</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="chimp_bone_width">
+                        <div class="cm-option__name"><span data-tkey="chin_bone_width">Chin Bone Width</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="width">Width</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="chimp_hole">
+                        <div class="cm-option__name"><span data-tkey="butt_chin">Butt Chin</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="size">Size</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="neck_thikness">
+                        <div class="cm-option__name"><span data-tkey="neck_thickness">Neck Thickness</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="thickness">Thickness</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="clothing-menu-option" data-type="moles">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="moles">Moles/Freckles</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
+
+                <div class="clothing-menu-hair-container cm-section">
+                    <div class="clothing-menu-option cm-option cm-option--single" data-type="eye_color">
+                        <div class="cm-option__name"><span data-tkey="eye_color">Eye Color</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
                     </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="opacity">Opacity</p>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="moles">
+                        <div class="cm-option__name"><span data-tkey="moles">Moles/Freckles</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="opacity">Opacity</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="ageing">
+                        <div class="cm-option__name"><span data-tkey="ageing">Ageing</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="hair_color">Hair Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="hair">
+                        <div class="cm-option__name"><span data-tkey="hair">Hair</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="eyebrows">
+                        <div class="cm-option__name"><span data-tkey="eyebrow">Eyebrow</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="beard">
+                        <div class="cm-option__name"><span data-tkey="facial_hair">Facial Hair</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="lipstick">
+                        <div class="cm-option__name"><span data-tkey="lipstick">Lipstick</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="blush">
+                        <div class="cm-option__name"><span data-tkey="blush">Blush</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="makeup">
+                        <div class="cm-option__name"><span data-tkey="makeup">Makeup</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="clothing-menu-option" data-type="ageing">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="ageing">Ageing</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
+
+                <div class="clothing-menu-clothing-container cm-section">
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="arms">
+                        <div class="cm-option__name"><span data-tkey="arms">Arms</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
                     </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="hair_color">Hair Color</p>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="t-shirt">
+                        <div class="cm-option__name"><span data-tkey="undershirt">Undershirt/Belts</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="torso2">
+                        <div class="cm-option__name"><span data-tkey="jacket">Jackets/Tops</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="color">Color</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="vest">
+                        <div class="cm-option__name"><span data-tkey="vests">Vests</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="decals">
+                        <div class="cm-option__name"><span data-tkey="decals">Decals</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="accessory">
+                        <div class="cm-option__name"><span data-tkey="acessory">Neck Accessories</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="bag">
+                        <div class="cm-option__name"><span data-tkey="bags">Bags</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="pants">
+                        <div class="cm-option__name"><span data-tkey="pants">Pants</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="shoes">
+                        <div class="cm-option__name"><span data-tkey="shoes">Shoes</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="item">Item</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="clothing-menu-option" data-type="hair">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="hair">Hair</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
+
+                <div class="clothing-menu-accessoires-container cm-section">
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="mask">
+                        <div class="cm-option__name"><span data-tkey="mask">Mask</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
                     </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="hat">
+                        <div class="cm-option__name"><span data-tkey="hat">Hat</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="glass">
+                        <div class="cm-option__name"><span data-tkey="glasses">Glasses</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="ear">
+                        <div class="cm-option__name"><span data-tkey="ear_acessories">Ear Accessories</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="watch">
+                        <div class="cm-option__name"><span data-tkey="watch">Watch</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clothing-menu-option cm-option cm-option--dual" data-type="bracelet">
+                        <div class="cm-option__name"><span data-tkey="bracelet">Bracelet</span></div>
+                        <div class="cm-steppers">
+                            <div class="cm-stepper cm-stepper--item">
+                                <div class="cm-stepper__cap" data-headertype="item-header"><span data-tkey="type">Type</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="item"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="item" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="item"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                            <div class="cm-stepper cm-stepper--texture">
+                                <div class="cm-stepper__cap" data-headertype="texture-header"><span data-tkey="texture">Texture</span><b class="cm-max"></b></div>
+                                <div class="cm-stepper__ctrl">
+                                    <button type="button" class="cm-step clothing-menu-option-item-left" data-type="texture"><span class="cm-ico" data-icon="minus"></span></button>
+                                    <input type="number" class="item-number" data-type="texture" value="0">
+                                    <button type="button" class="cm-step clothing-menu-option-item-right" data-type="texture"><span class="cm-ico" data-icon="plus"></span></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="clothing-menu-option" data-type="eyebrows">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="eyebrow">Eyebrow</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="beard">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="facial_hair">Facial Hair</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="lipstick">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="lipstick">Lipstick</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="blush">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="blush">Blush</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="makeup">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="makeup">Makeup</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
+
+                <div class="clothing-menu-roomOutfits-container cm-section cm-outfits"></div>
+                <div class="clothing-menu-myOutfits-container cm-section cm-outfits"></div>
                 </div>
             </div>
 
-            <div class="clothing-menu-clothing-container">
-                <div class="clothing-menu-option" data-type="arms">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="arms">Arms</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="t-shirt">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="undershirt">Undershirt/Belts</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="torso2">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="jacket">Jackets/Tops</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="color">Color</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="vest">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="vests">Vests</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="decals">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="decals">Decals</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="accessory">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="acessory">Neck Accessories</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="bag">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="bags">Bags</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="pants">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="pants">Pants</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="shoes">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="shoes">Shoes</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="item">Item</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="item">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="clothing-menu-accessoires-container">
-                <div class="clothing-menu-option" data-type="mask">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="mask">Mask</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="hat">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="hat">Hat</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="glass">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="glasses">Glasses</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="ear">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="ear_acessories">Ear Accessories</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="watch">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="watch">Watch</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-                <div class="clothing-menu-option" data-type="bracelet">
-                    <div class="clothing-menu-option-header">
-                        <p data-tkey="bracelet">Bracelet</p>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="item-header">
-                            <p data-tkey="type">Type</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="item"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="item" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="item"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                    <div class="clothing-menu-option-item">
-                        <div class="clothing-menu-option-item-header" data-headertype="texture-header">
-                            <p data-tkey="texture">Texture</p>
-                        </div>
-                        <div class="clothing-menu-option-item-left" data-type="texture"><i class="fa fa-angle-left"></i></div>
-                        <input type="number" class="item-number" data-type="texture" value="0">
-                        <div class="clothing-menu-option-item-right" data-type="texture"><i class="fa fa-angle-right"></i></div>
-                    </div>
-                </div>
-            </div>
-            <div class="clothing-menu-roomOutfits-container"></div>
-            <div class="clothing-menu-myOutfits-container"></div>
-            <div class="clothing-menu-option-buttons">
-                <div class="clothing-menu-option-button" id="save-menu">
-                    <p data-tkey="btn_confirm">Confirm</p>
-                </div>
-                <div class="clothing-menu-option-button" id="cancel-menu">
-                    <p data-tkey="btn_cancel">Cancel</p>
-                </div>
-                <div class="clothing-menu-option-button" id="save-outfit">
-                    <p data-tkey="btn_saveOutfit">Save Outfit</p>
-                </div>
+            <div class="clothing-menu-option-buttons cm-foot">
+                <button type="button" class="clothing-menu-option-button v-btn" id="save-outfit"><span class="cm-ico" data-icon="bookmark"></span><span data-tkey="btn_saveOutfit">Save Outfit</span></button>
+                <button type="button" class="clothing-menu-option-button v-btn" id="cancel-menu"><span class="cm-ico" data-icon="x"></span><span data-tkey="btn_cancel">Cancel</span></button>
+                <button type="button" class="clothing-menu-option-button v-btn v-btn--primary" id="save-menu"><span class="cm-ico" data-icon="check"></span><span data-tkey="btn_confirm">Confirm</span></button>
             </div>
         </div>
-        <div class="clothing-menu-save-outfit-name">
-            <div class="clothing-menu-save-outfit-name-header">
-                <p id="outfit_name" data-tkey="outfit_name">Outfit Name</p>
+
+        <div class="clothing-menu-save-outfit-name cm-dialog v-panel">
+            <div class="clothing-menu-save-outfit-name-header cm-dialog__head">
+                <span class="v-avatar"><span class="cm-ico" data-icon="bookmark"></span></span>
+                <p class="v-title" id="outfit_name" data-tkey="outfit_name">Outfit Name</p>
             </div>
 
-            <input type="text" id="outfit-name" placeholder="Outfit Name">
+            <input type="text" class="v-input" id="outfit-name" placeholder="Outfit Name" autocomplete="off" spellcheck="false">
 
-            <div class="clothing-menu-save-outfit-name-buttons">
-                <div class="clothing-menu-save-outfit-name-button" id="save-outfit-save">
-                    <p data-tkey="btn_confirm">Confirm</p>
-                </div>
-                <div class="clothing-menu-save-outfit-name-button" id="cancel-outfit-save">
-                    <p data-tkey="btn_cancel">Cancel</p>
-                </div>
+            <div class="clothing-menu-save-outfit-name-buttons cm-dialog__buttons">
+                <button type="button" class="clothing-menu-save-outfit-name-button v-btn" id="cancel-outfit-save"><span data-tkey="btn_cancel">Cancel</span></button>
+                <button type="button" class="clothing-menu-save-outfit-name-button v-btn v-btn--primary" id="save-outfit-save"><span data-tkey="btn_confirm">Confirm</span></button>
             </div>
         </div>
     </div>
+
+    <script src="./icons.js"></script>
+    <script src="./script.js"></script>
 </body>
-<script src="./script.js"></script>
+
 </html>

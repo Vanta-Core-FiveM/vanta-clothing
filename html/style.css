@@ -1,592 +1,674 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200&display=swap');
-.container {
-    height: 100vh;
+/*
+ * vanta-clothing: character creator / clothing menu in the Vanta UI look.
+ * Everything is laid out for a 1920x1080 screen; script.js zooms .cm-root to the real height.
+ * The player's character stays visible on the left/middle; the menu is one glass panel on the right.
+ */
+
+body {
+    background: transparent;
 }
 
-::-webkit-inner-spin-button {
-    display: none;
+.cm-root {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    pointer-events: none;
 }
 
-.clothing-menu-container {
+.cm-root > * {
+    pointer-events: auto;
+}
+
+.cm-ico {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+}
+
+.cm-ico svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Number inputs: no native spinners, the steppers do that job */
+.cm-root input[type="number"]::-webkit-inner-spin-button,
+.cm-root input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cm-root input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Open / close transitions (script.js toggles display + .is-open) */
+.clothing-menu-container,
+.clothing-menu-save-outfit-name,
+.change-camera-buttons {
     display: none;
-    margin-top: .5vh;
-    margin-right: 5vh;
+    opacity: 0;
+    transition: opacity 0.2s var(--v-ease), transform 0.2s var(--v-ease);
+}
+
+.clothing-menu-container.is-open,
+.clothing-menu-save-outfit-name.is-open,
+.change-camera-buttons.is-open {
+    opacity: 1;
+    transform: none;
+}
+
+/* ── Main panel ───────────────────────────────────────────────────────── */
+
+.cm-panel {
     position: absolute;
-    height: 99vh;
-    width: 38vh;
-    background-color: rgb(23 23 23 / 80%);
-    right: -25vw;
-    border-radius: 1.3vh;
+    top: 40px;
+    right: 40px;
+    bottom: 40px;
+    width: 540px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+    transform: translateX(32px);
 }
 
-.clothing-menu-header {
-    position: relative;
-    height: 6vh;
-    width: 100%;
-    top: .9vh;
+.cm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 18px 16px 20px;
+    border-bottom: 1px solid var(--v-border);
+}
+
+.cm-head__text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.cm-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cm-cams {
+    flex: none;
+    grid-auto-columns: 38px;
+}
+
+.cm-cams button {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    transition: background 0.15s var(--v-ease), color 0.15s var(--v-ease);
+}
+
+.cm-cams button:hover {
+    color: var(--v-text);
+}
+
+.cm-cams button.selected-cam {
+    background: var(--v-accent-soft);
+    color: var(--v-accent-hi);
+    box-shadow: inset 0 0 0 1px var(--v-accent-line);
+}
+
+.cm-body {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    min-height: 0;
+}
+
+/* Vertical tab rail */
+.cm-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 8px;
+    border-right: 1px solid var(--v-border);
+    overflow-y: auto;
 }
 
 .clothing-menu-header-btn {
     position: relative;
-    height: 80%;
-    top: 3.5vh;
-    float: left;
-    color: #ededed;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 12px 4px 10px;
+    border-radius: 10px;
+    color: var(--v-text-3);
+    cursor: pointer;
+    transition: background 0.15s var(--v-ease), color 0.15s var(--v-ease);
+}
+
+.clothing-menu-header-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.clothing-menu-header-btn span {
+    font: 600 11px/1.2 var(--v-font);
     text-align: center;
-    line-height: 3.5vh;
-    transition: all 1s linear;
+    overflow-wrap: anywhere;
 }
 
 .clothing-menu-header-btn:hover {
-    color: #444444;
+    background: var(--v-surface-hover);
+    color: var(--v-text);
+}
+
+.clothing-menu-header-btn.selected {
+    background: var(--v-accent-soft);
+    color: var(--v-accent-hi);
+}
+
+.clothing-menu-header-btn.selected span {
+    color: var(--v-text);
+}
+
+.clothing-menu-header-btn.selected::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--v-accent);
+    box-shadow: 0 0 10px var(--v-accent-glow);
+}
+
+/* Scrolling option list */
+.cm-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 12px 14px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.cm-scroll::-webkit-scrollbar,
+.cm-rail::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cm-scroll::-webkit-scrollbar-thumb,
+.cm-rail::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+}
+
+.cm-scroll::-webkit-scrollbar-track,
+.cm-rail::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Category containers are shown with display:block by script.js */
+.cm-section {
+    display: none;
+    animation: v-screen-in 0.25s var(--v-ease) both;
+}
+
+.cm-section > * + * {
+    margin-top: 8px;
+}
+
+/* ── Option rows ──────────────────────────────────────────────────────── */
+
+.cm-option {
+    display: grid;
+    gap: 10px;
+    padding: 12px 12px 12px 14px;
+    border-radius: var(--v-radius);
+    background: var(--v-surface);
+    border: 1px solid var(--v-border);
+    transition: border-color 0.15s var(--v-ease), background 0.15s var(--v-ease);
+}
+
+.cm-option:hover {
+    border-color: var(--v-border-strong);
+}
+
+.cm-option:focus-within {
+    border-color: var(--v-accent-line);
+    background: linear-gradient(90deg, var(--v-accent-soft), transparent 70%), var(--v-surface);
+}
+
+.cm-option__name {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--v-text);
+}
+
+.cm-option--single {
+    grid-template-columns: minmax(0, 1fr) 196px;
+    align-items: center;
+}
+
+.cm-steppers {
+    display: grid;
+    gap: 10px;
+}
+
+.cm-option--dual .cm-steppers {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.cm-stepper {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.cm-stepper__cap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--v-text-3);
+}
+
+.cm-stepper__cap > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cm-max {
+    flex: none;
+    font: 500 11px/1 var(--v-mono);
+    color: var(--v-text-3);
+    opacity: 0.8;
+}
+
+.cm-max:not(:empty)::before {
+    content: "/ ";
+}
+
+.cm-stepper__ctrl {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    height: 34px;
+    border-radius: var(--v-radius-sm);
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--v-border-strong);
+    overflow: hidden;
+    transition: border-color 0.15s var(--v-ease), box-shadow 0.15s var(--v-ease);
+}
+
+.cm-stepper__ctrl:focus-within {
+    border-color: var(--v-accent-line);
+    box-shadow: 0 0 0 3px var(--v-accent-soft);
+}
+
+.cm-step {
+    display: grid;
+    place-items: center;
+    color: var(--v-text-2);
     cursor: pointer;
+    transition: background 0.12s var(--v-ease), color 0.12s var(--v-ease);
 }
 
-.selected {
-    color: #dc143c;
+.cm-step svg {
+    width: 14px;
+    height: 14px;
 }
 
-.clothing-menu-header-btn>p {
-    font-family: 'Poppins', sans-serif;
-    text-transform: uppercase;
-    font-size: 1vh;
-    letter-spacing: 0.1vh;
-    margin-bottom: -10px;
+.cm-step:hover {
+    background: var(--v-surface-hover);
+    color: var(--v-text);
 }
 
-.clothing-menu-header-cameras {
-    position: absolute;
-    height: 5.5vh;
-    width: 102%;
-    top: -2.3vh;
+.cm-step:active {
+    background: var(--v-accent-soft);
+    color: var(--v-accent-hi);
 }
 
-.clothing-menu-header-camera-btn {
-    position: relative;
-    height: 55%;
-    top: 3.2vh;
-    width: 24%;
-    float: left;
-    color: #ededed;
-    text-align: center;
-    line-height: 3.7vh;
-    transition: all 1s linear;
-}
-
-.selected-cam {
-    color: #dc143c;
-}
-
-.clothing-menu-header-camera-btn:hover {
-    color: #444444;
-    cursor: pointer;
-}
-
-.clothing-menu-header-camera-btn>i {
-    font-size: 1.4vh;
-}
-
-.clothing-menu-roomOutfits-container {
-    display: none;
-    position: absolute;
-    margin: 0 auto;
-    left: 0.3vh;
-    right: 0;
-    top: 9vh;
-    height: 87vh;
-    width: 92%;
-    overflow-y: scroll !important;
-}
-
-.clothing-menu-myOutfits-container {
-    display: none;
-    position: absolute;
-    margin: 0 auto;
-    left: 0.3vh;
-    right: 0;
-    top: 9vh;
-    height: 77vh;
-    width: 92%;
-    overflow-y: scroll !important;
-}
-
-.clothing-menu-outfit-option-button {
-    position: relative;
-    text-align: center;
-    line-height: 4.8vh;
-    width: 60%;
-    height: 40%;
-    margin: 0 auto;
-    top: 2.3vh;
-    background-color: #dc143c;
-    border-radius: 0.75vh;
-    transition: all 1s linear;
-}
-
-.clothing-menu-outfit-option-button:hover {
-    background-color: #444444;
-    cursor: pointer;
-}
-
-.clothing-menu-outfit-option-button>p {
-    color: #ededed;
-    text-transform: uppercase;
-    font-family: 'Poppins', sans-serif;
-    letter-spacing: 0.1vh;
-    font-size: 1vh;
-}
-
-.clothing-menu-myOutfit-option-button {
-    position: absolute;
-    text-align: center;
-    line-height: 4.8vh;
-    width: 40%;
-    height: 40%;
-    left: 2vh;
-    top: 5.1vh;
-    background-color: #dc143c;
-    border-radius: 0.4vh;
-    transition: all 1s linear;
-}
-
-.clothing-menu-myOutfit-option-button:hover {
-    background-color: #444444;
-    cursor: pointer;
-}
-
-.clothing-menu-myOutfit-option-button>p {
-    color: #ededed;
-    font-weight: bold;
-    text-transform: uppercase;
-    font-family: 'Poppins', sans-serif;
-    letter-spacing: 0.1vh;
-    font-size: 1.3vh;
-}
-
-.clothing-menu-myOutfit-option-button-remove {
-    position: absolute;
-    text-align: center;
-    line-height: 4.8vh;
-    width: 40%;
-    height: 40%;
-    right: 2vh;
-    top: 5.1vh;
-    background-color: #dc143c;
-    border-radius: 0.4vh;
-    transition: all 1s linear;
-}
-
-.clothing-menu-myOutfit-option-button-remove:hover {
-    background-color: #444444;
-}
-
-.clothing-menu-myOutfit-option-button-remove>p {
-    color: #ededed;
-    font-weight: bold;
-    text-transform: uppercase;
-    font-family: 'Poppins', sans-serif;
-    letter-spacing: 0.1vh;
-    font-size: 1.3vh;
-}
-
-.clothing-menu-character-container {
-    display: none;
-    position: absolute;
-    margin: 0 auto;
-    left: 0.3vh;
-    right: 0;
-    top: 9vh;
-    height: 86vh;
-    width: 92%;
-    overflow-y: scroll !important;
-}
-
-.clothing-menu-clothing-container {
-    display: none;
-    position: absolute;
-    margin: 0 auto;
-    left: 0.3vh;
-    right: 0;
-    top: 9vh;
-    height: 86vh;
-    width: 92%;
-    overflow-y: scroll !important;
-}
-
-.clothing-menu-accessoires-container {
-    display: none;
-    position: absolute;
-    margin: 0 auto;
-    left: 0.3vh;
-    right: 0;
-    top: 9vh;
-    height: 86vh;
-    width: 92%;
-    overflow-y: scroll !important;
-}
-
-.clothing-menu-hair-container {
-    display: none;
-    position: absolute;
-    margin: 0 auto;
-    left: 0.3vh;
-    right: 0;
-    top: 9vh;
-    height: 86vh;
-    width: 92%;
-    overflow-y: scroll !important;
-}
-
-::-webkit-scrollbar-track {
-    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.05);
-    background-color: rgb(245 245 245 / 0%);
-}
-
-::-webkit-scrollbar {
-    width: 0.6vh;
-    background-color: rgb(245 245 245 / 0%);
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: #dc143c;
-}
-
-.clothing-menu-option {
-    position: relative;
+.cm-stepper__ctrl input {
     width: 100%;
-    height: 14%;
-}
-
-.clothing-menu-option-header {
-    color: #ededed;
-    padding: 0.8vh;
-    width: 100%;
-    margin-top: -0.5em;
-    margin-bottom: -15px;
-}
-
-.clothing-menu-option-header>p {
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-    text-transform: uppercase;
-    font-size: 1.4vh;
-    letter-spacing: 0.1vh;
-}
-
-.clothing-menu-option-item {
-    position: relative;
-    float: left;
-    height: 50%;
-    width: 40%;
-    margin-left: 2.4vh;
-    margin-top: 2vh;
-}
-
-.clothing-menu-option-item-left {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 50%;
-    width: 33%;
-    background-color: #dc143c;
-    color: #e9e9e9;
-    text-align: center;
-    line-height: 3.6vh;
-    border-radius: .3vh;
-    transition: all 1s linear;
-}
-
-.clothing-menu-option-item-left:hover {
-    background-color: #444444;
-    cursor: pointer;
-}
-
-.clothing-menu-option-item-right {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    height: 50%;
-    width: 33%;
-    background-color: #dc143c;
-    color: #e9e9e9;
-    text-align: center;
-    line-height: 3.6vh;
-    border-radius: .3vh;
-    transition: all 1s linear;
-}
-
-.clothing-menu-option-item-right:hover {
-    background-color: #444444;
-    cursor: pointer;
-}
-
-.item-number {
-    position: absolute;
-    width: 25%;
-    height: 60%;
-    top: 2.8vh;
-    left: 5vh;
-    background: none;
-    border: none;
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 1vh;
-    letter-spacing: 0.1vh;
-    color: white;
-    outline: none;
-    transition: all 0.1s linear;
-}
-
-.clothing-menu-option-item-header {
-    position: absolute;
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 1vh;
-    letter-spacing: 0.1vh;
-    color: #ededed;
-}
-
-.clothing-menu-option-item-header>p {
-    font-family: 'Poppins', sans-serif;
-    padding: 0.2vh;
-}
-
-.clothing-menu-option-buttons {
-    position: absolute;
-    bottom: 0vh;
-    width: 100%;
-    height: 3vh;
-}
-
-.clothing-menu-option-button {
-    position: relative;
-    float: right;
+    min-width: 0;
     height: 100%;
-    width: 33.33%;
-    background-color: #dc143c;
-    transition: all 1s linear;
-}
-
-.clothing-menu-option-button:hover {
-    background-color: #444444;
-    cursor: pointer;
-}
-
-.clothing-menu-option-button>p {
-    line-height: 3.1vh;
-    font-size: 1.3vh;
-    font-family: 'Poppins', sans-serif;
-    letter-spacing: 0.1vh;
-    text-transform: uppercase;
-    color: #ededed;
-    text-align: center;
-}
-
-.clothing-menu-save-outfit-name {
-    display: none;
-    position: relative;
-    width: 30vh;
-    height: 18vh;
-    background-color: rgb(23 23 23 / 80%);
-    margin: 0 auto;
-    top: 40%;
-    border-radius: 0.7vh;
-}
-
-.clothing-menu-save-outfit-name-buttons {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 17%;
-    margin: 0 auto;
-    left: 0;
-    right: 0;
-}
-
-.clothing-menu-save-outfit-name-button {
-    position: relative;
-    background: #dc143c;
-    width: 50%;
-    height: 100%;
-    float: left;
-    text-align: center;
-    line-height: 3vh;
-    transition: all 1s linear;
-}
-
-.clothing-menu-save-outfit-name-button:hover {
-    background: #444444;
-    cursor: pointer;
-}
-
-.clothing-menu-save-outfit-name-button>p {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.1vh;
-    letter-spacing: 0.1vh;
-    text-transform: uppercase;
-    color: white;
-    font-weight: bold;
-}
-
-.clothing-menu-save-outfit-name-header {
-    position: relative;
-    width: 100%;
-    height: 20%;
-    text-align: center;
-    line-height: 5vh;
-}
-
-.clothing-menu-save-outfit-name-header>p {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.7vh;
-    letter-spacing: 0.1vh;
-    text-transform: uppercase;
-    color: #ededed;
-    font-weight: bold;
-}
-
-#outfit-name {
-    position: absolute;
-    margin: 0 auto;
-    left: 0;
-    right: 0;
-    bottom: 40%;
-    background: none;
-    border: none;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--v-border);
+    border-right: 1px solid var(--v-border);
     outline: none;
-    width: 60%;
-    height: 27%;
+    background: transparent;
+    color: var(--v-text);
     text-align: center;
-    background: #444444;
-    transition: all 1s linear;
-    border-radius: .7vh;
+    font: 600 14px/1 var(--v-mono);
+    font-variant-numeric: tabular-nums;
 }
 
-#outfit-name {
-    color: #ededed;
-    font-family: sans-serif;
-    font-size: 1.75vh;
-    letter-spacing: 0.1vh;
-    text-transform: uppercase;
-    font-weight: bold;
+/* The "Texture" stepper is the smaller one beside the item stepper */
+.cm-option--dual .cm-stepper--texture .cm-stepper__ctrl {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    height: 34px;
+    background: rgba(0, 0, 0, 0.18);
 }
 
-#outfit-name::placeholder {
-    color: rgba(255, 255, 255, 0.404);
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.7vh;
-    letter-spacing: 0.1vh;
-    text-transform: uppercase;
-    font-weight: bold;
+.cm-option--dual .cm-stepper--texture .cm-stepper__ctrl input {
+    font-size: 13px;
+    color: var(--v-text-2);
 }
 
-.change-camera-buttons {
-    display: none;
-    position: absolute;
-    margin: 0 auto;
-    left: 0;
-    right: 0;
-    height: 7vh;
-    width: 20vh;
+/* Player model */
+.cm-model {
+    justify-self: start;
+    max-width: 100%;
+    padding: 3px 8px;
+    border-radius: 99px;
+    font: 500 11px/1.3 var(--v-mono);
+    color: var(--v-accent-hi);
+    background: var(--v-accent-soft);
+    border: 1px solid var(--v-accent-line);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.change-camera-button {
-    position: relative;
-    height: 80%;
-    width: 50%;
-    float: left;
-    background-color: rgb(23 23 23 / 80%);
-    text-align: center;
-    transition: 0.08s;
+/* Parent mixer sliders */
+.cm-sliders {
+    display: grid;
+    gap: 14px;
 }
 
-.change-camera-button:hover {
-    background: #dc143c;
-    cursor: pointer;
+.cm-slider {
+    display: grid;
+    gap: 8px;
 }
 
-.change-camera-button>i {
-    font-size: 3vh;
-    color: #ededed;
-    line-height: 5.5vh;
-}
-
-.change-camera-footer {
-    position: absolute;
-    bottom: 0;
-    text-align: center;
-    width: 100%;
-    height: 20%;
-    background: #dc143c;
-    line-height: 1.5vh;
-    border-bottom-left-radius: .8vh;
-    border-bottom-right-radius: .8vh;
-}
-
-.change-camera-footer>p {
-    font-family: 'Poppins', sans-serif;
-    font-weight: bold;
-    font-size: 0.8vh;
-    text-transform: uppercase;
-    color: #ededed;
-    letter-spacing: 0.1vh;
-}
-
-.slidecontainer {
-    width: 100%;
-}
-
-.slider {
-    appearance: none;
-    width: 100%;
-    height: 25px;
-    background: #d3d3d3;
-    outline: none;
-    opacity: 0.7;
-    transition: opacity .2s;
-}
-
-.slider {
-    position: absolute;
-    left: 0!important;
-    top: 1.5em!important;
-}
-
-.slider:hover {
-    opacity: 1;
-}
-
-.slider::-webkit-slider-thumb {
+.cm-slider input[type="range"] {
+    --fill: 50%;
     -webkit-appearance: none;
     appearance: none;
-    width: 25px;
-    height: 25px;
-    background: #dc143c;
+    width: 100%;
+    height: 18px;
+    margin: 0;
+    background: transparent;
     cursor: pointer;
+    outline: none;
+}
+
+.cm-slider input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--v-accent) 0 var(--fill), rgba(255, 255, 255, 0.1) var(--fill) 100%);
+}
+
+.cm-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--v-accent);
+    box-shadow: 0 0 0 4px var(--v-accent-soft), 0 2px 6px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.15s var(--v-ease);
+}
+
+.cm-slider input[type="range"]:focus::-webkit-slider-thumb,
+.cm-slider input[type="range"]:hover::-webkit-slider-thumb {
+    box-shadow: 0 0 0 6px var(--v-accent-soft), 0 0 14px var(--v-accent-glow);
+}
+
+.cm-slider input[type="range"]::-moz-range-track {
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.cm-slider input[type="range"]::-moz-range-progress {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--v-accent);
+}
+
+.cm-slider input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--v-accent);
 }
 
 .facemix-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--v-text-3);
+}
+
+/* ── Outfit lists ─────────────────────────────────────────────────────── */
+
+.cm-outfits:empty::after {
+    content: "";
     display: block;
+    height: 84px;
+    border-radius: var(--v-radius);
+    border: 1px dashed var(--v-border-strong);
+    text-align: center;
+    color: var(--v-text-3);
 }
 
-.facemix-label-left {
-    font-size: xx-small;
-    position: absolute;
-    text-transform: uppercase;
-    letter-spacing: 0.1vh;
-    color: #ededed;
-    bottom: 0px;
-    left: 0px;
+.cm-outfit {
+    cursor: default;
+    padding: 10px 10px 10px 12px;
 }
 
-.facemix-label-right {
-    font-size: xx-small;
+.cm-outfit .v-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+}
+
+.cm-outfit .v-avatar svg {
+    width: 17px;
+    height: 17px;
+}
+
+.cm-outfit__name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 13.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cm-outfit .v-btn {
+    flex: none;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+.cm-outfit .cm-icon-btn {
+    width: 32px;
+    padding: 0;
+}
+
+.cm-sr {
     position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ── Footer buttons ───────────────────────────────────────────────────── */
+
+.cm-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 8px;
+    padding: 14px 16px 16px;
+    border-top: 1px solid var(--v-border);
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.cm-foot .v-btn {
+    height: 42px;
+    min-width: 0;
+    padding: 0 10px;
+}
+
+.cm-foot .v-btn span:not(.cm-ico) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#cancel-menu:hover {
+    color: var(--v-danger);
+    border-color: color-mix(in oklab, var(--v-danger) 40%, transparent);
+    background: color-mix(in oklab, var(--v-danger) 10%, transparent);
+}
+
+/* ── Save-outfit dialog ───────────────────────────────────────────────── */
+
+.cm-dialog {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    width: 440px;
+    padding: 22px;
+    gap: 16px;
+    transform: translate(16px, -50%);
+}
+
+.cm-dialog.is-open {
+    transform: translate(0, -50%);
+}
+
+.cm-dialog__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cm-dialog .v-input {
+    width: 100%;
+    height: 44px;
+    user-select: text;
+}
+
+.cm-dialog .v-input::placeholder {
+    color: var(--v-text-3);
+}
+
+.cm-dialog__buttons {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px;
+}
+
+/* ── Rotate controls (bottom centre of the space left of the panel) ──── */
+
+.cm-rotate {
+    position: absolute;
+    bottom: 48px;
+    left: calc((100% - 620px) / 2);
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 14px;
+    transform: translate(-50%, 8px);
+}
+
+.cm-rotate.is-open {
+    transform: translate(-50%, 0);
+}
+
+.cm-rotate-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--v-text-2);
+    cursor: pointer;
+    transition: background 0.12s var(--v-ease), color 0.12s var(--v-ease);
+}
+
+.cm-rotate-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.cm-rotate-btn:hover {
+    background: var(--v-surface-hover);
+    color: var(--v-text);
+}
+
+.cm-rotate-btn.is-held {
+    background: var(--v-accent-soft);
+    color: var(--v-accent-hi);
+}
+
+.cm-rotate__sep {
+    width: 1px;
+    height: 22px;
+    background: var(--v-border-strong);
+}
+
+/* ── Browser preview only (not used in game) ─────────────────────────── */
+
+html.is-preview,
+html.is-preview body {
+    background:
+        radial-gradient(38% 60% at 34% 62%, color-mix(in oklab, var(--v-accent) 14%, transparent), transparent 70%),
+        radial-gradient(60% 50% at 20% 100%, rgba(255, 170, 80, 0.10), transparent 70%),
+        linear-gradient(180deg, #0c0e18 0%, #121019 55%, #17110f 100%);
+}
+
+.cm-preview-ped {
+    position: absolute;
+    left: calc((100% - 620px) / 2);
+    bottom: 110px;
+    width: 220px;
+    height: 720px;
+    transform: translateX(-50%);
+    border-radius: 110px 110px 40px 40px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    display: grid;
+    place-items: center;
+    color: var(--v-text-3);
+    font-size: 12px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    letter-spacing: 0.1vh;
-    color: #ededed;
-    bottom: 0px;
-    right: 0px;
+    pointer-events: none;
+}
+
+.cm-preview-bar {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 12px;
+    font-size: 12px;
+    color: var(--v-text-2);
+}
+
+.cm-preview-bar .v-btn {
+    height: 30px;
+    font-size: 12px;
 }
